@@ -1,0 +1,612 @@
+/// One row per wildfire reported in the Forest Protection Area, cleaned in Power Query.
+table Fires
+	lineageTag: 3adb5251-d03b-5c32-bc14-33effd82e1e7
+
+	column 'Fire ID'
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 82ab05c0-5c23-5a3f-92f9-5f6cedeed906
+		summarizeBy: none
+		sourceColumn: Fire ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fire Number'
+		dataType: string
+		displayFolder: Fire
+		lineageTag: 2b9cb25c-030a-5eff-b257-8350fdafea34
+		summarizeBy: none
+		sourceColumn: Fire Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fire Label'
+		dataType: string
+		displayFolder: Fire
+		lineageTag: cb1b56e8-b6f4-5ddc-9b03-0fb490b1f7c6
+		summarizeBy: none
+		sourceColumn: Fire Label
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fire Name'
+		dataType: string
+		displayFolder: Fire
+		lineageTag: 41acf6cb-a8e5-5519-9dda-d82d74b8851f
+		summarizeBy: none
+		sourceColumn: Fire Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fire Year'
+		dataType: int64
+		formatString: 0
+		displayFolder: Fire
+		lineageTag: 005dec8f-389e-5442-beb8-7995bc110561
+		summarizeBy: none
+		sourceColumn: Fire Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Area Code'
+		dataType: string
+		isHidden
+		lineageTag: 5f8b443a-05ec-5739-b9e0-6fa6c8363048
+		summarizeBy: none
+		sourceColumn: Area Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Size Class'
+		dataType: string
+		isHidden
+		lineageTag: 24f5cd5d-4a06-5c13-bb8f-9e30e9d4ca52
+		summarizeBy: none
+		sourceColumn: Size Class
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Final burned area in hectares.
+	column Hectares
+		dataType: double
+		formatString: #,0.00
+		displayFolder: Fire
+		lineageTag: 63b421aa-1ad1-56c9-850c-111c699bd24e
+		summarizeBy: sum
+		sourceColumn: Hectares
+
+		annotation SummarizationSetBy = Automatic
+
+	column Latitude
+		dataType: double
+		formatString: 0.0000
+		displayFolder: Location
+		lineageTag: 7b18a9dd-52c7-5941-868f-2fd52c408a0b
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: Latitude
+
+		annotation SummarizationSetBy = Automatic
+
+	column Longitude
+		dataType: double
+		formatString: 0.0000
+		displayFolder: Location
+		lineageTag: 95e339da-57fe-5fea-a090-f324db2c3192
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: Longitude
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Grid Latitude'
+		dataType: double
+		isHidden
+		formatString: 0.000
+		lineageTag: 87bf3585-1ed0-5189-84be-a06a0f79c3ae
+		summarizeBy: none
+		sourceColumn: Grid Latitude
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Grid Longitude'
+		dataType: double
+		isHidden
+		formatString: 0.000
+		lineageTag: 5fd00507-3dcb-567e-8772-7727ed650a0c
+		summarizeBy: none
+		sourceColumn: Grid Longitude
+
+		annotation SummarizationSetBy = Automatic
+
+	/// 0.25 degree by 0.5 degree cell (about 30 km square) used for the map.
+	column 'Grid Cell'
+		dataType: string
+		displayFolder: Location
+		lineageTag: b601c19d-99e0-5e34-a33c-179247fc1f32
+		summarizeBy: none
+		sourceColumn: Grid Cell
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'General Cause'
+		dataType: string
+		isHidden
+		lineageTag: ea54ed56-62cd-5e66-b9dc-4dd691a6eede
+		summarizeBy: none
+		sourceColumn: General Cause
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'True Cause'
+		dataType: string
+		displayFolder: Cause
+		lineageTag: c687316e-084a-5413-95d9-bdc2d33b9f19
+		summarizeBy: none
+		sourceColumn: True Cause
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Activity Class'
+		dataType: string
+		displayFolder: Cause
+		lineageTag: b7d5f8bd-d09b-52bc-b44b-7bd1cf07fc5f
+		summarizeBy: none
+		sourceColumn: Activity Class
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Responsible Group'
+		dataType: string
+		displayFolder: Cause
+		lineageTag: 41e94a95-92c4-5aa1-a8e7-97a83d8d99a2
+		summarizeBy: none
+		sourceColumn: Responsible Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Land Status'
+		dataType: string
+		displayFolder: Conditions
+		lineageTag: 2dd68834-df73-5e3d-8851-ea0e56b9fce1
+		summarizeBy: none
+		sourceColumn: Land Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fire Type'
+		dataType: string
+		displayFolder: Conditions
+		lineageTag: cd612f71-e3b5-5143-91a0-e8681fb72f56
+		summarizeBy: none
+		sourceColumn: Fire Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Slope Position'
+		dataType: string
+		displayFolder: Conditions
+		lineageTag: fefb824a-5c5b-503c-bc0b-96b7ed5c8dd5
+		summarizeBy: none
+		sourceColumn: Slope Position
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weather
+		dataType: string
+		displayFolder: Conditions
+		lineageTag: 3e61adba-081f-5cdf-ba0e-7bb867426b3a
+		summarizeBy: none
+		sourceColumn: Weather
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Wind Direction'
+		dataType: string
+		displayFolder: Conditions
+		lineageTag: 1d135708-b8df-52b4-9d27-508a22e86af3
+		summarizeBy: none
+		sourceColumn: Wind Direction
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Detection Code'
+		dataType: string
+		isHidden
+		lineageTag: 639d3ff2-eee6-598e-b74e-9dea3874d7b5
+		summarizeBy: none
+		sourceColumn: Detection Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fuel Code'
+		dataType: string
+		isHidden
+		lineageTag: 9fe8aca7-aa4b-516a-98da-386c5ab14a41
+		summarizeBy: none
+		sourceColumn: Fuel Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Initial Action By'
+		dataType: string
+		displayFolder: Response
+		lineageTag: d5491e6f-be4e-5aeb-be54-e0bbae2651e0
+		summarizeBy: none
+		sourceColumn: Initial Action By
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Responder Type'
+		dataType: string
+		displayFolder: Response
+		lineageTag: 80ed462f-5a95-5a21-9932-91381c753b2f
+		summarizeBy: none
+		sourceColumn: Responder Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Initial Attack Access'
+		dataType: string
+		displayFolder: Response
+		lineageTag: c22c3edb-7190-520d-b572-80f4c4361453
+		summarizeBy: none
+		sourceColumn: Initial Attack Access
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Bucketing Used'
+		dataType: boolean
+		displayFolder: Response
+		lineageTag: 75f94523-26b0-5252-8b7d-15a604508c80
+		summarizeBy: none
+		sourceColumn: Bucketing Used
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Temperature (C)'
+		dataType: double
+		formatString: #,0.0
+		displayFolder: Conditions
+		lineageTag: f74a0522-a5b4-5610-9c9e-fd8aa9733727
+		summarizeBy: none
+		sourceColumn: Temperature (C)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Relative Humidity (%)'
+		dataType: double
+		formatString: #,0.0
+		displayFolder: Conditions
+		lineageTag: 0c3bb3b6-5697-5640-8614-09ad9817e737
+		summarizeBy: none
+		sourceColumn: Relative Humidity (%)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Wind Speed (km/h)'
+		dataType: double
+		formatString: #,0.0
+		displayFolder: Conditions
+		lineageTag: c0515c02-5c68-598a-a0d2-3747b18c6ea1
+		summarizeBy: none
+		sourceColumn: Wind Speed (km/h)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Spread Rate (m/min)'
+		dataType: double
+		formatString: #,0.0
+		displayFolder: Conditions
+		lineageTag: 0a7b8f64-abe4-5034-9acd-50dd2ca1f864
+		summarizeBy: none
+		sourceColumn: Spread Rate (m/min)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fire Start'
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		displayFolder: Timeline
+		lineageTag: 2eb83251-e5f5-5633-ad81-33f6189c27e4
+		summarizeBy: none
+		sourceColumn: Fire Start
+
+		annotation SummarizationSetBy = Automatic
+
+	column Discovered
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		displayFolder: Timeline
+		lineageTag: c16846fb-7b17-5b15-896d-fa2edb3d4386
+		summarizeBy: none
+		sourceColumn: Discovered
+
+		annotation SummarizationSetBy = Automatic
+
+	column Reported
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		displayFolder: Timeline
+		lineageTag: 15289d7d-d0ca-5a54-83d6-59bbfe7df26f
+		summarizeBy: none
+		sourceColumn: Reported
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dispatched
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		displayFolder: Timeline
+		lineageTag: 394eef55-9b9d-5978-9626-18c802c276c5
+		summarizeBy: none
+		sourceColumn: Dispatched
+
+		annotation SummarizationSetBy = Automatic
+
+	column Assessed
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		displayFolder: Timeline
+		lineageTag: e8a1d6e4-0c84-53b6-8235-e0a7a5d3b49c
+		summarizeBy: none
+		sourceColumn: Assessed
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Crew Arrived'
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		displayFolder: Timeline
+		lineageTag: 6aebb058-6804-5cfb-9beb-b2c27de16101
+		summarizeBy: none
+		sourceColumn: Crew Arrived
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Firefighting Started'
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		displayFolder: Timeline
+		lineageTag: 2a92ed52-5b14-5086-b154-4404b1f82c67
+		summarizeBy: none
+		sourceColumn: Firefighting Started
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Being Held'
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		displayFolder: Timeline
+		lineageTag: eca611b3-5e2f-5ecb-b29c-d89760bbad10
+		summarizeBy: none
+		sourceColumn: Being Held
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Under Control'
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		displayFolder: Timeline
+		lineageTag: 6ac715b2-e3cd-595e-b1a7-7c459370344d
+		summarizeBy: none
+		sourceColumn: Under Control
+
+		annotation SummarizationSetBy = Automatic
+
+	column Extinguished
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		displayFolder: Timeline
+		lineageTag: c7e35274-0f0d-56dc-8d71-14c283ca8f8f
+		summarizeBy: none
+		sourceColumn: Extinguished
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Report Date'
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: ccabbf99-2b76-5cbd-a70b-fe8c493f7841
+		summarizeBy: none
+		sourceColumn: Report Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Size at Firefighting Start (ha)'
+		dataType: double
+		formatString: #,0.00
+		displayFolder: Response
+		lineageTag: bb50eeb7-c02c-5fa9-8f39-a96791a9951c
+		summarizeBy: none
+		sourceColumn: Size at Firefighting Start (ha)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Size When Held (ha)'
+		dataType: double
+		formatString: #,0.00
+		displayFolder: Response
+		lineageTag: 46e77532-1719-5843-9a54-bcfed51a31b0
+		summarizeBy: none
+		sourceColumn: Size When Held (ha)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Hours Start to Report'
+		dataType: double
+		formatString: #,0.0
+		displayFolder: Durations (hours)
+		lineageTag: d897adff-cda4-5ebf-8bcf-e7fdccb43e7a
+		summarizeBy: none
+		sourceColumn: Hours Start to Report
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Hours Report to Dispatch'
+		dataType: double
+		formatString: #,0.0
+		displayFolder: Durations (hours)
+		lineageTag: e8a84bd0-e0e0-5669-8fd0-2aa16d7ee947
+		summarizeBy: none
+		sourceColumn: Hours Report to Dispatch
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Hours Dispatch to Arrival'
+		dataType: double
+		formatString: #,0.0
+		displayFolder: Durations (hours)
+		lineageTag: a3888ff4-b17a-5ad3-8c6c-2442c4e9ac80
+		summarizeBy: none
+		sourceColumn: Hours Dispatch to Arrival
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Hours Report to Arrival'
+		dataType: double
+		formatString: #,0.0
+		displayFolder: Durations (hours)
+		lineageTag: 0e1df0ff-f7c5-538d-a6ca-d185f2a45f40
+		summarizeBy: none
+		sourceColumn: Hours Report to Arrival
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Hours Report to Held'
+		dataType: double
+		formatString: #,0.0
+		displayFolder: Durations (hours)
+		lineageTag: 7e049ea8-edce-56c9-b6ee-2bf1119ab5f9
+		summarizeBy: none
+		sourceColumn: Hours Report to Held
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Hours Report to Under Control'
+		dataType: double
+		formatString: #,0.0
+		displayFolder: Durations (hours)
+		lineageTag: eb3319ba-f928-5509-9c3b-6fc6d29576b7
+		summarizeBy: none
+		sourceColumn: Hours Report to Under Control
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Hours Report to Extinguished'
+		dataType: double
+		formatString: #,0.0
+		displayFolder: Durations (hours)
+		lineageTag: c2af24a1-218f-579b-bf74-a66e993f43bc
+		summarizeBy: none
+		sourceColumn: Hours Report to Extinguished
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Being held by 10:00 the morning after the fire was assessed.
+	column 'Held by 10:00 Next Day'
+		dataType: boolean
+		displayFolder: Response
+		lineageTag: f9c8121f-b18a-5e8f-9cd5-15f945001a1d
+		summarizeBy: none
+		sourceColumn: Held by 10:00 Next Day
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Size was 4 ha or less when the fire was first held.
+	column 'Held at 4 ha or Less'
+		dataType: boolean
+		displayFolder: Response
+		lineageTag: 6d23bc0e-593e-599d-9b75-3b5e7d83eaf9
+		summarizeBy: none
+		sourceColumn: Held at 4 ha or Less
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fires = m
+		mode: import
+		source =
+				let
+				    Source = WildfireClean,
+				    WeatherCol = List.Select(Table.ColumnNames(Source), each Text.StartsWith(_, "WEATHER")){0},
+				    Shape = (r as record) as record =>
+				        let
+				            y = r[YEAR],
+				            // Lifecycle timestamps more than a year away from the fire year are typos (0201, 2220): drop them
+				            ok = (c as text) => let dt = Record.Field(r, c) in if dt = null then null else if Date.Year(dt) < y - 1 or Date.Year(dt) > y + 1 then null else dt,
+				            started = ok("FIRE_START_DATE"), discovered = ok("DISCOVERED_DATE"), reported = ok("REPORTED_DATE"),
+				            dispatched = ok("DISPATCH_DATE"), assessed = ok("ASSESSMENT_DATETIME"), arrived = ok("IA_ARRIVAL_AT_FIRE_DATE"),
+				            fighting = ok("FIRE_FIGHTING_START_DATE"), held = ok("FIRST_BH_DATE"), controlled = ok("FIRST_UC_DATE"),
+				            extinguished = ok("FIRST_EX_DATE"),
+				            // Hours between two stages; a negative gap means the stages were logged out of order, so it is excluded
+				            hrs = (a, b) => if a = null or b = null then null else let h = Duration.TotalHours(b - a) in if h < 0 then null else h,
+				            lat = r[LATITUDE], lon = r[LONGITUDE],
+				            gLat = if lat = null then null else Number.RoundDown(lat / 0.25) * 0.25 + 0.125,
+				            gLon = if lon = null then null else Number.RoundDown(lon / 0.5) * 0.5 + 0.25,
+				            iab = r[INITIAL_ACTION_BY],
+				            responder = if iab = null then "Not recorded"
+				                else if Text.StartsWith(iab, "HAC") then "Helitack crew"
+				                else if iab = "RAP" then "Rappel crew"
+				                else if iab = "FTAC" then "Firetack crew"
+				                else if iab = "UNIT" or iab = "WFC2" then "Unit crew"
+				                else if iab = "FPD Staff" then "Forest Protection staff"
+				                else iab,
+				            heldBy10 = if assessed = null or held = null then null else held <= DateTime.From(Date.AddDays(DateTime.Date(assessed), 1)) + #duration(0, 10, 0, 0),
+				            heldSmall = if held = null or r[FIRST_BH_SIZE] = null then null else r[FIRST_BH_SIZE] <= 4,
+				            spread = if r[FIRE_SPREAD_RATE] = null or r[FIRE_SPREAD_RATE] < 0 then null else r[FIRE_SPREAD_RATE],
+				            bucket = if r[BUCKETING_ON_FIRE] = null then null else Text.Upper(r[BUCKETING_ON_FIRE]) = "Y"
+				        in
+				            [
+				                #"Fire ID" = r[RowId], #"Fire Number" = r[FIRE_NUMBER], #"Fire Year" = y,
+				                #"Fire Label" = r[FIRE_NUMBER] & " (" & Text.From(y) & ")", #"Fire Name" = r[FIRE_NAME],
+				                #"Area Code" = Text.Start(r[FIRE_NUMBER], 1), #"Size Class" = r[SIZE_CLASS], Hectares = r[CURRENT_SIZE],
+				                Latitude = lat, Longitude = lon, #"Grid Latitude" = gLat, #"Grid Longitude" = gLon,
+				                #"Grid Cell" = if gLat = null or gLon = null then null else Number.ToText(gLat, "0.000") & ", " & Number.ToText(gLon, "0.000"),
+				                #"General Cause" = r[GENERAL_CAUSE], #"True Cause" = r[TRUE_CAUSE] ?? "Not recorded",
+				                #"Activity Class" = r[ACTIVITY_CLASS] ?? "Not recorded", #"Responsible Group" = r[RESPONSIBLE_GROUP] ?? "Not recorded",
+				                #"Land Status" = r[FIRE_ORIGIN] ?? "Not recorded", #"Detection Code" = r[DETECTION_AGENT_TYPE] ?? "N/A",
+				                #"Fire Type" = r[FIRE_TYPE] ?? "Not recorded", #"Slope Position" = r[FIRE_POSITION_ON_SLOPE] ?? "Not recorded",
+				                Weather = Record.Field(r, WeatherCol) ?? "Not recorded", #"Fuel Code" = r[FUEL_TYPE] ?? "N/A",
+				                #"Initial Action By" = iab ?? "Not recorded", #"Responder Type" = responder,
+				                #"Initial Attack Access" = r[IA_ACCESS] ?? "Not recorded", #"Bucketing Used" = bucket,
+				                #"Temperature (C)" = r[TEMPERATURE], #"Relative Humidity (%)" = r[RELATIVE_HUMIDITY],
+				                #"Wind Speed (km/h)" = r[WIND_SPEED], #"Wind Direction" = r[WIND_DIRECTION], #"Spread Rate (m/min)" = spread,
+				                #"Fire Start" = started, Discovered = discovered, Reported = reported, Dispatched = dispatched,
+				                Assessed = assessed, #"Crew Arrived" = arrived, #"Firefighting Started" = fighting,
+				                #"Being Held" = held, #"Under Control" = controlled, Extinguished = extinguished,
+				                #"Report Date" = if reported = null then null else DateTime.Date(reported),
+				                #"Size at Firefighting Start (ha)" = r[FIRE_FIGHTING_START_SIZE], #"Size When Held (ha)" = r[FIRST_BH_SIZE],
+				                #"Hours Start to Report" = hrs(started, reported), #"Hours Report to Dispatch" = hrs(reported, dispatched),
+				                #"Hours Dispatch to Arrival" = hrs(dispatched, arrived), #"Hours Report to Arrival" = hrs(reported, arrived),
+				                #"Hours Report to Held" = hrs(reported, held), #"Hours Report to Under Control" = hrs(reported, controlled),
+				                #"Hours Report to Extinguished" = hrs(reported, extinguished),
+				                #"Held by 10:00 Next Day" = heldBy10, #"Held at 4 ha or Less" = heldSmall
+				            ],
+				    Rows = List.Transform(Table.ToRecords(Source), Shape),
+				    Result = Table.FromRecords(Rows, type table [
+				        #"Fire ID" = Int64.Type, #"Fire Number" = text, #"Fire Year" = Int64.Type, #"Fire Label" = text, #"Fire Name" = text,
+				        #"Area Code" = text, #"Size Class" = text, Hectares = number, Latitude = number, Longitude = number,
+				        #"Grid Latitude" = number, #"Grid Longitude" = number, #"Grid Cell" = text,
+				        #"General Cause" = text, #"True Cause" = text, #"Activity Class" = text, #"Responsible Group" = text,
+				        #"Land Status" = text, #"Detection Code" = text, #"Fire Type" = text, #"Slope Position" = text, Weather = text,
+				        #"Fuel Code" = text, #"Initial Action By" = text, #"Responder Type" = text, #"Initial Attack Access" = text,
+				        #"Bucketing Used" = logical, #"Temperature (C)" = number, #"Relative Humidity (%)" = number,
+				        #"Wind Speed (km/h)" = number, #"Wind Direction" = text, #"Spread Rate (m/min)" = number,
+				        #"Fire Start" = datetime, Discovered = datetime, Reported = datetime, Dispatched = datetime, Assessed = datetime,
+				        #"Crew Arrived" = datetime, #"Firefighting Started" = datetime, #"Being Held" = datetime,
+				        #"Under Control" = datetime, Extinguished = datetime, #"Report Date" = date,
+				        #"Size at Firefighting Start (ha)" = number, #"Size When Held (ha)" = number,
+				        #"Hours Start to Report" = number, #"Hours Report to Dispatch" = number, #"Hours Dispatch to Arrival" = number,
+				        #"Hours Report to Arrival" = number, #"Hours Report to Held" = number, #"Hours Report to Under Control" = number,
+				        #"Hours Report to Extinguished" = number, #"Held by 10:00 Next Day" = logical, #"Held at 4 ha or Less" = logical
+				    ])
+				in
+				    Result
+
+	annotation PBI_ResultType = Table
+

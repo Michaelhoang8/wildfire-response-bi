@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "season",
+  "displayName": "Season tracker",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "season_yearSlicer",
+      "target": "season_rolling",
+      "type": "NoFilter"
+    }
+  ]
+}

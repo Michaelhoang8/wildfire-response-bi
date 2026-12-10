@@ -1,0 +1,165 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 916.14626845221824,
+            "y": 270.65302223248921
+          },
+          "nodeIndex": "Metrics",
+          "nodeLineageTag": "238a9419-bb29-5c85-8f63-a383c5385055",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1200.1462684522182,
+            "y": 356.65302223248921
+          },
+          "nodeIndex": "Area Access",
+          "nodeLineageTag": "95e2e19a-202e-5f2f-b1fa-1a64f4570d38",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 108.01759320122244,
+            "y": 501.16350662491044
+          },
+          "nodeIndex": "Cause",
+          "nodeLineageTag": "7ed68342-ab6a-5182-8e1d-b8c61d328f4e",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 682.10455106787037,
+            "y": 398.81008576395288
+          },
+          "nodeIndex": "Data Quality",
+          "nodeLineageTag": "41a3ddf0-e0c7-5857-9973-d843e84cd0ed",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 176.35259542619741
+          },
+          "nodeIndex": "Date",
+          "nodeLineageTag": "9bc2e985-3261-56f7-8ef6-5752ede4d34e",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 682.14626845221835,
+            "y": 155.68779115173197
+          },
+          "nodeIndex": "Detection",
+          "nodeLineageTag": "f3bb80e0-eea0-5726-8fc0-2c234c250ff4",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 395.05545419981462,
+            "y": 181.43895577906619
+          },
+          "nodeIndex": "Fires",
+          "nodeLineageTag": "3adb5251-d03b-5c32-bc14-33effd82e1e7",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 508.651341092111,
+            "y": -50
+          },
+          "nodeIndex": "Forest Area",
+          "nodeLineageTag": "5f7bda75-26fd-5f5f-9f7f-a2f6c3c0c91b",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 221.59064244105559,
+            "y": -28.456656168651421
+          },
+          "nodeIndex": "Fuel Type",
+          "nodeLineageTag": "dc42ea53-4334-5df1-be06-778766dff0d0",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 395.08231101143781,
+            "y": 591.30604446497841
+          },
+          "nodeIndex": "Size Class",
+          "nodeLineageTag": "4be26dfa-2692-53a5-b531-8c5f4d0b6204",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1484.1462684522182,
+            "y": 356.65302223248921
+          },
+          "nodeIndex": "Stage",
+          "nodeLineageTag": "6b430369-e307-50e8-b268-577d3d09ecc8",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

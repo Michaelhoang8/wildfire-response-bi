@@ -1,0 +1,64 @@
+/// Wildfire size classes A to E.
+table 'Size Class'
+	lineageTag: 4be26dfa-2692-53a5-b531-8c5f4d0b6204
+
+	column 'Size Class'
+		dataType: string
+		lineageTag: 998f80fd-83cb-5fb6-a2d8-4b2bd4f6cdc4
+		summarizeBy: none
+		sourceColumn: Size Class
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Size Class Label'
+		dataType: string
+		lineageTag: dff33763-4ea8-5064-aeab-24d9e32288fe
+		summarizeBy: none
+		sourceColumn: Size Class Label
+		sortByColumn: 'Size Sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Min Hectares'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 6bf4aaf2-7a52-56ca-a91d-f334b1f6d676
+		summarizeBy: none
+		sourceColumn: Min Hectares
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Max Hectares'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 8a32afe5-d5f5-532f-90b6-a4542c4b918e
+		summarizeBy: none
+		sourceColumn: Max Hectares
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Size Sort'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3663e2cb-bd53-5620-bb22-8ef2fd6c49ce
+		summarizeBy: none
+		sourceColumn: Size Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Size Class' = m
+		mode: import
+		source =
+				#table(
+				    type table [#"Size Class" = text, #"Size Class Label" = text, #"Min Hectares" = number, #"Max Hectares" = number, #"Size Sort" = Int64.Type],
+				    {
+				        {"A", "A: up to 0.1 ha", 0.0, 0.1, 1},
+				        {"B", "B: 0.1 to 4 ha", 0.1, 4.0, 2},
+				        {"C", "C: 4 to 40 ha", 4.0, 40.0, 3},
+				        {"D", "D: 40 to 200 ha", 40.0, 200.0, 4},
+				        {"E", "E: over 200 ha", 200.0, null, 5}
+				    })
+
+	annotation PBI_ResultType = Table
+

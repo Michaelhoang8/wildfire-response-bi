@@ -1,0 +1,111 @@
+/// One row per problem found in the source data, and what the model did about it.
+table 'Data Quality'
+	lineageTag: 41a3ddf0-e0c7-5857-9973-d843e84cd0ed
+
+	column 'Fire ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e3497c45-619c-57cd-841a-863862c8d3dd
+		summarizeBy: none
+		sourceColumn: Fire ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fire Number'
+		dataType: string
+		lineageTag: 963cfb99-4e82-54aa-bb3a-1d4e1d081bb7
+		summarizeBy: none
+		sourceColumn: Fire Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fire Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: c963435d-579c-5667-82bf-6455b84ad9d6
+		summarizeBy: none
+		sourceColumn: Fire Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rule
+		dataType: string
+		lineageTag: b970a17a-5fc2-5fb4-9957-5a44763b30c8
+		summarizeBy: none
+		sourceColumn: Rule
+
+		annotation SummarizationSetBy = Automatic
+
+	column Field
+		dataType: string
+		lineageTag: 37c040a1-5a57-5839-8b1c-8a9556d8ba2f
+		summarizeBy: none
+		sourceColumn: Field
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Original Value'
+		dataType: string
+		lineageTag: 8ce54110-827a-556b-aa38-baac58fcf605
+		summarizeBy: none
+		sourceColumn: Original Value
+
+		annotation SummarizationSetBy = Automatic
+
+	column Action
+		dataType: string
+		lineageTag: 2993e3f5-c2a2-5855-9bbc-274913ef52a9
+		summarizeBy: none
+		sourceColumn: Action
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Data Quality' = m
+		mode: import
+		source =
+				let
+				    Source = WildfireClean,
+				    DateCols = {"FIRE_START_DATE", "DISCOVERED_DATE", "REPORTED_DATE", "DISPATCH_DATE", "START_FOR_FIRE_DATE", "ASSESSMENT_DATETIME", "IA_ARRIVAL_AT_FIRE_DATE", "FIRE_FIGHTING_START_DATE", "FIRST_BH_DATE", "FIRST_UC_DATE", "FIRST_TO_DATE", "FIRST_EX_DATE", "FIRST_BUCKET_DROP_DATE"},
+				    // Stage pairs that must happen in order: (earlier, later)
+				    Pairs = {{"REPORTED_DATE", "DISPATCH_DATE"}, {"DISPATCH_DATE", "IA_ARRIVAL_AT_FIRE_DATE"}, {"REPORTED_DATE", "FIRST_BH_DATE"}, {"FIRST_BH_DATE", "FIRST_UC_DATE"}, {"FIRST_UC_DATE", "FIRST_EX_DATE"}},
+				    Issue = (r as record, rule as text, field as text, value as text, action as text) as record =>
+				        [#"Fire ID" = r[RowId], #"Fire Number" = r[FIRE_NUMBER], #"Fire Year" = r[YEAR], Rule = rule, Field = field, #"Original Value" = value, Action = action],
+				    Check = (r as record) as list =>
+				        let
+				            y = r[YEAR],
+				            outside = (c) => let dt = Record.Field(r, c) in dt <> null and (Date.Year(dt) < y - 1 or Date.Year(dt) > y + 1),
+				            valid = (c) => if outside(c) then null else Record.Field(r, c),
+				            badYear = List.Transform(List.Select(DateCols, outside),
+				                (c) => Issue(r, "Date outside the fire year", c, DateTime.ToText(Record.Field(r, c), "yyyy-MM-dd HH:mm"), "Set to blank")),
+				            outOfOrder = List.Transform(
+				                List.Select(Pairs, (p) => valid(p{0}) <> null and valid(p{1}) <> null and valid(p{1}) < valid(p{0})),
+				                (p) => Issue(r, "Stage logged before the previous stage", p{1}, DateTime.ToText(valid(p{1}), "yyyy-MM-dd HH:mm") & " is before " & p{0}, "Duration excluded")),
+				            spread = if r[FIRE_SPREAD_RATE] <> null and r[FIRE_SPREAD_RATE] < 0
+				                then {Issue(r, "Placeholder value (-1)", "FIRE_SPREAD_RATE", Number.ToText(r[FIRE_SPREAD_RATE]), "Set to blank")} else {},
+				            s = r[CURRENT_SIZE],
+				            expected = if s = null then null else if s <= 0.1 then "A" else if s <= 4 then "B" else if s <= 40 then "C" else if s <= 200 then "D" else "E",
+				            sizeMismatch = if expected <> null and r[SIZE_CLASS] <> null and expected <> r[SIZE_CLASS]
+				                then {Issue(r, "Size class doesn't match final size", "SIZE_CLASS", r[SIZE_CLASS] & " at " & Number.ToText(s) & " ha", "Kept as published")} else {},
+				            noStart = if r[FIRE_START_DATE] = null
+				                then {Issue(r, "Start time not recorded", "FIRE_START_DATE", "(blank)", "Detection delay excluded")} else {}
+				        in
+				            badYear & outOfOrder & spread & sizeMismatch & noStart,
+				    FromRows = List.Combine(List.Transform(Table.ToRecords(Source), Check)),
+				    // Formatting fixes are only visible before trimming, so check the raw text
+				    Raw = WildfireRaw,
+				    Formatting = List.Transform(
+				        Table.ToRecords(Table.SelectRows(Raw, each ([FIRE_TYPE] <> null and [FIRE_TYPE] <> Text.Trim([FIRE_TYPE])) or [BUCKETING_ON_FIRE] = "y")),
+				        (r) => [#"Fire ID" = r[RowId], #"Fire Number" = r[FIRE_NUMBER], #"Fire Year" = Number.From(r[YEAR]),
+				                Rule = "Inconsistent text formatting",
+				                Field = if r[BUCKETING_ON_FIRE] = "y" then "BUCKETING_ON_FIRE" else "FIRE_TYPE",
+				                #"Original Value" = """" & (if r[BUCKETING_ON_FIRE] = "y" then r[BUCKETING_ON_FIRE] else r[FIRE_TYPE]) & """",
+				                Action = "Trimmed and upper-cased"]),
+				    Result = Table.FromRecords(FromRows & Formatting, type table [
+				        #"Fire ID" = Int64.Type, #"Fire Number" = text, #"Fire Year" = Int64.Type, Rule = text, Field = text,
+				        #"Original Value" = text, Action = text])
+				in
+				    Result
+
+	annotation PBI_ResultType = Table
+

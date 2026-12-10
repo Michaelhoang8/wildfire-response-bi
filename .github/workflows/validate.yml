@@ -1,0 +1,27 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  pbip:
+    name: Report schemas, field references and measure docs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Microsoft's report JSON schemas
+        run: |
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/microsoft/json-schemas.git /tmp/json-schemas
+          git -C /tmp/json-schemas sparse-checkout set fabric/item/report/definition
+      - run: pip install jsonschema referencing
+      - name: Validate the project
+        run: python tools/validate_pbip.py . /tmp/json-schemas
+      - name: Model documentation is up to date
+        run: |
+          python tools/document_model.py .
+          git diff --exit-code docs/model.md

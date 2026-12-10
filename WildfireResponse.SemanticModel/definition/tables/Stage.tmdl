@@ -1,0 +1,38 @@
+/// Response stages, for the median-time-to-stage chart. Not related to other tables.
+table Stage
+	lineageTag: 6b430369-e307-50e8-b268-577d3d09ecc8
+
+	column 'Stage Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5a6075b9-1141-5aad-a829-a5d510ec0ddf
+		summarizeBy: none
+		sourceColumn: Stage Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column Stage
+		dataType: string
+		lineageTag: b0b57046-aa3a-5c0a-9a46-de05861ad812
+		summarizeBy: none
+		sourceColumn: Stage
+		sortByColumn: 'Stage Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Stage = m
+		mode: import
+		source =
+				#table(
+				    type table [#"Stage Order" = Int64.Type, #"Stage" = text],
+				    {
+				        {1, "Dispatched"},
+				        {2, "Crew on scene"},
+				        {3, "Being held"},
+				        {4, "Under control"},
+				        {5, "Extinguished"}
+				    })
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,40 @@
+/// The ten forest areas; the first letter of a fire number says which one.
+table 'Forest Area'
+	lineageTag: 5f7bda75-26fd-5f5f-9f7f-a2f6c3c0c91b
+
+	column 'Area Code'
+		dataType: string
+		lineageTag: 5f6605e5-35b1-5a11-b609-7e1a51c9f45f
+		summarizeBy: none
+		sourceColumn: Area Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Forest Area'
+		dataType: string
+		lineageTag: d25c3290-c84d-514c-9767-43cce64e6e9c
+		summarizeBy: none
+		sourceColumn: Forest Area
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Forest Area' = m
+		mode: import
+		source =
+				#table(
+				    type table [#"Area Code" = text, #"Forest Area" = text],
+				    {
+				        {"C", "Calgary"},
+				        {"E", "Edson"},
+				        {"G", "Grande Prairie"},
+				        {"H", "High Level"},
+				        {"L", "Lac La Biche"},
+				        {"M", "Fort McMurray"},
+				        {"P", "Peace River"},
+				        {"R", "Rocky Mountain House"},
+				        {"S", "Slave Lake"},
+				        {"W", "Whitecourt"}
+				    })
+
+	annotation PBI_ResultType = Table
+

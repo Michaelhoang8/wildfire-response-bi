@@ -1,0 +1,100 @@
+/// Calendar of every day from 2006 to 2025, marked as the model's date table.
+table Date
+	lineageTag: 9bc2e985-3261-56f7-8ef6-5752ede4d34e
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 2c7814a7-44de-592d-97dc-4cd77c666bcd
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 9cccb6b7-ff70-5103-89df-3dc6c7dde21b
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: aa96562b-3ea8-5adc-8069-e1d2c016fa68
+		summarizeBy: none
+		sourceColumn: Month Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: string
+		lineageTag: c1163f9c-c930-5941-b773-74a6ddbb82be
+		summarizeBy: none
+		sourceColumn: Month
+		sortByColumn: 'Month Number'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Month'
+		dataType: string
+		lineageTag: b3fa3613-4bf5-500f-8c34-7795fcc03d3e
+		summarizeBy: none
+		sourceColumn: Year Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day of Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: 92a139c1-9e01-5f1e-a7dd-e181edac53ee
+		summarizeBy: none
+		sourceColumn: Day of Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Week of Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: 646962be-4c74-569e-88e9-e9501d619037
+		summarizeBy: none
+		sourceColumn: Week of Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'In Fire Season'
+		dataType: boolean
+		lineageTag: 62fcf978-1227-56f5-b1cb-8b9425e1b81e
+		summarizeBy: none
+		sourceColumn: In Fire Season
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Date = m
+		mode: import
+		source =
+				let
+				    StartDate = #date(2006, 1, 1),
+				    EndDate = #date(2025, 12, 31),
+				    Dates = List.Dates(StartDate, Duration.Days(EndDate - StartDate) + 1, #duration(1, 0, 0, 0)),
+				    AsTable = Table.FromList(Dates, Splitter.SplitByNothing(), type table [Date = date]),
+				    Year = Table.AddColumn(AsTable, "Year", each Date.Year([Date]), Int64.Type),
+				    MonthNumber = Table.AddColumn(Year, "Month Number", each Date.Month([Date]), Int64.Type),
+				    Month = Table.AddColumn(MonthNumber, "Month", each Date.ToText([Date], "MMM", "en-US"), type text),
+				    YearMonth = Table.AddColumn(Month, "Year Month", each Date.ToText([Date], "yyyy-MM"), type text),
+				    DayOfYear = Table.AddColumn(YearMonth, "Day of Year", each Date.DayOfYear([Date]), Int64.Type),
+				    Week = Table.AddColumn(DayOfYear, "Week of Year", each Date.WeekOfYear([Date]), Int64.Type),
+				    // Alberta's legislated wildfire season runs March 1 to October 31
+				    Season = Table.AddColumn(Week, "In Fire Season", each [Month Number] >= 3 and [Month Number] <= 10, type logical)
+				in
+				    Season
+
+	annotation PBI_ResultType = Table
+

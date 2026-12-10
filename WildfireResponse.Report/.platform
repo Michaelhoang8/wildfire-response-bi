@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "WildfireResponse"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3a3f0c64-5d7e-4f39-9a8c-71b0d2e4c5a1"
+  }
+}

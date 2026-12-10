@@ -1,0 +1,28 @@
+relationship 5e329cc4-222d-576d-95ed-94fbd37a3f97
+	fromColumn: Fires.'Report Date'
+	toColumn: Date.Date
+
+relationship b0736927-4a16-5a86-8523-a22bf55185f3
+	fromColumn: Fires.'Area Code'
+	toColumn: 'Forest Area'.'Area Code'
+
+relationship 2d365962-b461-58f7-a2e7-a5b77421a03d
+	fromColumn: Fires.'General Cause'
+	toColumn: Cause.'General Cause'
+
+relationship 7db58096-8dc3-57e8-8dde-8065fd512d0d
+	fromColumn: Fires.'Size Class'
+	toColumn: 'Size Class'.'Size Class'
+
+relationship 61593a14-73e9-5fd2-b39b-02a278ab5100
+	fromColumn: Fires.'Detection Code'
+	toColumn: Detection.'Detection Code'
+
+relationship 0faa8e44-c05d-5c14-b230-534871a35a7a
+	fromColumn: Fires.'Fuel Code'
+	toColumn: 'Fuel Type'.'Fuel Code'
+
+relationship 58612ed3-b966-59e8-986b-2bf921953a7f
+	fromColumn: 'Data Quality'.'Fire ID'
+	toColumn: Fires.'Fire ID'
+

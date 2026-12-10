@@ -1,0 +1,49 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "quality_notes",
+  "position": {
+    "x": 592,
+    "y": 560,
+    "z": 9000,
+    "height": 140,
+    "width": 668,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "How the cleanup works",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "11pt",
+                      "color": "#1F2933"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Power Query trims stray spaces and turns empty text into blanks. Timestamps more than a year away from the fire's own year (such as 0201 or 2220) are set to blank. Durations are only calculated when the later stage comes after the earlier one. The -1 placeholder in spread rate becomes blank. Each fire's size class is also checked against its final size; any mismatch would be listed here, kept as published.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "9.5pt",
+                      "color": "#5F6B7A"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

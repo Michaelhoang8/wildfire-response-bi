@@ -1,0 +1,143 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "firedetail_durations",
+  "position": {
+    "x": 432,
+    "y": 254,
+    "z": 4000,
+    "height": 150,
+    "width": 828,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fires"
+                    }
+                  },
+                  "Property": "Hours Start to Report"
+                }
+              },
+              "queryRef": "Fires.Hours Start to Report",
+              "nativeQueryRef": "Hours Start to Report"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fires"
+                    }
+                  },
+                  "Property": "Hours Report to Dispatch"
+                }
+              },
+              "queryRef": "Fires.Hours Report to Dispatch",
+              "nativeQueryRef": "Hours Report to Dispatch"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fires"
+                    }
+                  },
+                  "Property": "Hours Dispatch to Arrival"
+                }
+              },
+              "queryRef": "Fires.Hours Dispatch to Arrival",
+              "nativeQueryRef": "Hours Dispatch to Arrival"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fires"
+                    }
+                  },
+                  "Property": "Hours Report to Held"
+                }
+              },
+              "queryRef": "Fires.Hours Report to Held",
+              "nativeQueryRef": "Hours Report to Held"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fires"
+                    }
+                  },
+                  "Property": "Hours Report to Under Control"
+                }
+              },
+              "queryRef": "Fires.Hours Report to Under Control",
+              "nativeQueryRef": "Hours Report to Under Control"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fires"
+                    }
+                  },
+                  "Property": "Hours Report to Extinguished"
+                }
+              },
+              "queryRef": "Fires.Hours Report to Extinguished",
+              "nativeQueryRef": "Hours Report to Extinguished"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Hours between stages'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

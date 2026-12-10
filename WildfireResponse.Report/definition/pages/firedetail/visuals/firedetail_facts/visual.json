@@ -1,0 +1,246 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "firedetail_facts",
+  "position": {
+    "x": 20,
+    "y": 92,
+    "z": 2000,
+    "height": 608,
+    "width": 400,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "multiRowCard",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fires"
+                    }
+                  },
+                  "Property": "Fire Label"
+                }
+              },
+              "queryRef": "Fires.Fire Label",
+              "nativeQueryRef": "Fire Label"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fires"
+                    }
+                  },
+                  "Property": "Fire Name"
+                }
+              },
+              "queryRef": "Fires.Fire Name",
+              "nativeQueryRef": "Fire Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Forest Area"
+                    }
+                  },
+                  "Property": "Forest Area"
+                }
+              },
+              "queryRef": "Forest Area.Forest Area",
+              "nativeQueryRef": "Forest Area"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cause"
+                    }
+                  },
+                  "Property": "General Cause"
+                }
+              },
+              "queryRef": "Cause.General Cause",
+              "nativeQueryRef": "General Cause"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fires"
+                    }
+                  },
+                  "Property": "True Cause"
+                }
+              },
+              "queryRef": "Fires.True Cause",
+              "nativeQueryRef": "True Cause"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Size Class"
+                    }
+                  },
+                  "Property": "Size Class Label"
+                }
+              },
+              "queryRef": "Size Class.Size Class Label",
+              "nativeQueryRef": "Size Class Label"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fires"
+                        }
+                      },
+                      "Property": "Hectares"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Fires.Hectares)",
+              "nativeQueryRef": "Hectares"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Detection"
+                    }
+                  },
+                  "Property": "Detection Method"
+                }
+              },
+              "queryRef": "Detection.Detection Method",
+              "nativeQueryRef": "Detection Method"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fuel Type"
+                    }
+                  },
+                  "Property": "Fuel Type"
+                }
+              },
+              "queryRef": "Fuel Type.Fuel Type",
+              "nativeQueryRef": "Fuel Type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fires"
+                    }
+                  },
+                  "Property": "Weather"
+                }
+              },
+              "queryRef": "Fires.Weather",
+              "nativeQueryRef": "Weather"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fires"
+                    }
+                  },
+                  "Property": "Temperature (C)"
+                }
+              },
+              "queryRef": "Fires.Temperature (C)",
+              "nativeQueryRef": "Temperature (C)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fires"
+                    }
+                  },
+                  "Property": "Relative Humidity (%)"
+                }
+              },
+              "queryRef": "Fires.Relative Humidity (%)",
+              "nativeQueryRef": "Relative Humidity (%)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fires"
+                    }
+                  },
+                  "Property": "Wind Speed (km/h)"
+                }
+              },
+              "queryRef": "Fires.Wind Speed (km/h)",
+              "nativeQueryRef": "Wind Speed (km/h)"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'The fire'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

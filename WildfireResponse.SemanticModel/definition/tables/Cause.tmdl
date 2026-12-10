@@ -1,0 +1,75 @@
+/// General causes grouped into lightning, human and other.
+table Cause
+	lineageTag: 7ed68342-ab6a-5182-8e1d-b8c61d328f4e
+
+	column 'General Cause'
+		dataType: string
+		lineageTag: 89b97cd7-4267-567c-b262-e1f75be4f3c5
+		summarizeBy: none
+		sourceColumn: General Cause
+		sortByColumn: 'Cause Sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cause Category'
+		dataType: string
+		lineageTag: 860d7fdc-8043-5c5c-a3ae-280615771959
+		summarizeBy: none
+		sourceColumn: Cause Category
+		sortByColumn: 'Category Sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cause Group'
+		dataType: string
+		lineageTag: 09e38f22-c5b4-529f-a9f5-14c4e9a88e18
+		summarizeBy: none
+		sourceColumn: Cause Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cause Sort'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 172d4483-8889-5951-ad5f-438761a5e57e
+		summarizeBy: none
+		sourceColumn: Cause Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Sort'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f64e2b16-8709-5bc6-bb2b-8c2865ba882f
+		summarizeBy: none
+		sourceColumn: Category Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Cause = m
+		mode: import
+		source =
+				#table(
+				    type table [#"General Cause" = text, #"Cause Category" = text, #"Cause Group" = text, #"Cause Sort" = Int64.Type, #"Category Sort" = Int64.Type],
+				    {
+				        {"Lightning", "Lightning", "Lightning", 1, 1},
+				        {"Resident", "Human", "People", 2, 2},
+				        {"Recreation", "Human", "People", 3, 2},
+				        {"Incendiary", "Human", "People", 4, 2},
+				        {"Forest Industry", "Human", "Industry", 5, 2},
+				        {"Oil & Gas Industry", "Human", "Industry", 6, 2},
+				        {"Power Line Industry", "Human", "Industry", 7, 2},
+				        {"Railroad", "Human", "Industry", 8, 2},
+				        {"Agriculture Industry", "Human", "Industry", 9, 2},
+				        {"Other Industry", "Human", "Industry", 10, 2},
+				        {"Government", "Human", "Government", 11, 2},
+				        {"Prescribed Fire", "Human", "Government", 12, 2},
+				        {"Restart", "Other or unknown", "Restart of an earlier fire", 13, 3},
+				        {"Undetermined", "Other or unknown", "Undetermined", 14, 3},
+				        {"Under Investigation", "Other or unknown", "Undetermined", 15, 3}
+				    })
+
+	annotation PBI_ResultType = Table
+

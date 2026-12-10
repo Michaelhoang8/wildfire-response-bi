@@ -1,0 +1,36 @@
+/// How the fire was first detected.
+table Detection
+	lineageTag: f3bb80e0-eea0-5726-8fc0-2c234c250ff4
+
+	column 'Detection Code'
+		dataType: string
+		lineageTag: b339ecce-6265-5a6b-854d-00077cae9cb6
+		summarizeBy: none
+		sourceColumn: Detection Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Detection Method'
+		dataType: string
+		lineageTag: 07a5070c-73ac-535e-a16e-040ea80fa323
+		summarizeBy: none
+		sourceColumn: Detection Method
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Detection = m
+		mode: import
+		source =
+				#table(
+				    type table [#"Detection Code" = text, #"Detection Method" = text],
+				    {
+				        {"AIR", "Air patrol"},
+				        {"GRP", "Ground patrol"},
+				        {"LKT", "Lookout tower"},
+				        {"CAM", "Camera"},
+				        {"UNP", "Unplanned report (public, industry, other)"},
+				        {"N/A", "Not recorded"}
+				    })
+
+	annotation PBI_ResultType = Table
+

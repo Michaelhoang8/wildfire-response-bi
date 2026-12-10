@@ -1,0 +1,171 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "firedetail_timeline",
+  "position": {
+    "x": 432,
+    "y": 92,
+    "z": 3000,
+    "height": 150,
+    "width": 828,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fires"
+                    }
+                  },
+                  "Property": "Fire Start"
+                }
+              },
+              "queryRef": "Fires.Fire Start",
+              "nativeQueryRef": "Fire Start"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fires"
+                    }
+                  },
+                  "Property": "Discovered"
+                }
+              },
+              "queryRef": "Fires.Discovered",
+              "nativeQueryRef": "Discovered"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fires"
+                    }
+                  },
+                  "Property": "Reported"
+                }
+              },
+              "queryRef": "Fires.Reported",
+              "nativeQueryRef": "Reported"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fires"
+                    }
+                  },
+                  "Property": "Dispatched"
+                }
+              },
+              "queryRef": "Fires.Dispatched",
+              "nativeQueryRef": "Dispatched"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fires"
+                    }
+                  },
+                  "Property": "Crew Arrived"
+                }
+              },
+              "queryRef": "Fires.Crew Arrived",
+              "nativeQueryRef": "Crew Arrived"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fires"
+                    }
+                  },
+                  "Property": "Being Held"
+                }
+              },
+              "queryRef": "Fires.Being Held",
+              "nativeQueryRef": "Being Held"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fires"
+                    }
+                  },
+                  "Property": "Under Control"
+                }
+              },
+              "queryRef": "Fires.Under Control",
+              "nativeQueryRef": "Under Control"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fires"
+                    }
+                  },
+                  "Property": "Extinguished"
+                }
+              },
+              "queryRef": "Fires.Extinguished",
+              "nativeQueryRef": "Extinguished"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Timeline (blank where the time wasn''t recorded or failed a data check)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,301 @@
+/// Home for every measure in the report.
+table Metrics
+	lineageTag: 238a9419-bb29-5c85-8f63-a383c5385055
+
+	/// Number of wildfires reported.
+	measure 'Total Fires' = COUNTROWS ( Fires )
+		formatString: #,0
+		displayFolder: Volume
+		lineageTag: c5d7b78a-1edf-5b1e-9098-72224add1f95
+
+	/// Total final burned area.
+	measure 'Hectares Burned' = SUM ( Fires[Hectares] )
+		formatString: #,0
+		displayFolder: Volume
+		lineageTag: 43c4c1de-8b0d-574a-9ded-48026c1d4601
+
+	/// Mean final size; skewed by a few huge fires.
+	measure 'Average Fire Size (ha)' = DIVIDE ( [Hectares Burned], [Total Fires] )
+		formatString: #,0.0
+		displayFolder: Volume
+		lineageTag: 45a5b3db-4a58-50b5-8774-2607776f2d5a
+
+	/// The typical fire's final size.
+	measure 'Median Fire Size (ha)' = MEDIAN ( Fires[Hectares] )
+		formatString: #,0.00
+		displayFolder: Volume
+		lineageTag: b97018b0-1119-5a15-b6b6-13a42629f813
+
+	/// Final size of the largest fire in context.
+	measure 'Largest Fire (ha)' = MAX ( Fires[Hectares] )
+		formatString: #,0
+		displayFolder: Volume
+		lineageTag: bbee3965-8e20-518b-8fea-17335e35a587
+
+	/// Fires that grew past 200 ha.
+	measure 'Class E Fires' = CALCULATE ( [Total Fires], 'Size Class'[Size Class] = "E" )
+		formatString: #,0
+		displayFolder: Volume
+		lineageTag: dd722e22-8f55-532e-b29d-5355837fa8fe
+
+	/// Share of fires that grew past 200 ha.
+	measure '% of Fires That Reach Class E' = DIVIDE ( [Class E Fires], [Total Fires] )
+		formatString: 0.0%
+		displayFolder: Volume
+		lineageTag: 71469c44-3764-5d25-ad5e-f217bee91ba9
+
+	/// Share of all burned area that came from fires over 200 ha.
+	measure '% Area From Class E Fires' = DIVIDE ( CALCULATE ( [Hectares Burned], 'Size Class'[Size Class] = "E" ), [Hectares Burned] )
+		formatString: 0.0%
+		displayFolder: Volume
+		lineageTag: f28c084c-0c00-5293-877c-486ce8088fa5
+
+	/// Grid cell centre, for the scatter map.
+	measure 'Map Latitude' = MIN ( Fires[Grid Latitude] )
+		formatString: 0.000
+		displayFolder: Volume
+		lineageTag: e180b62b-7a53-502a-9892-710071492555
+
+	/// Grid cell centre, for the scatter map.
+	measure 'Map Longitude' = MIN ( Fires[Grid Longitude] )
+		formatString: 0.000
+		displayFolder: Volume
+		lineageTag: 440ce768-11d6-5028-b53d-72e83815c361
+
+	/// Fires with a human general cause.
+	measure 'Human-caused Fires' = CALCULATE ( [Total Fires], Cause[Cause Category] = "Human" )
+		formatString: #,0
+		displayFolder: Causes
+		lineageTag: e078ba6c-32ca-5749-87e5-c79bf241de73
+
+	/// Fires started by lightning.
+	measure 'Lightning Fires' = CALCULATE ( [Total Fires], Cause[Cause Category] = "Lightning" )
+		formatString: #,0
+		displayFolder: Causes
+		lineageTag: ccae678d-231c-5696-ae8f-5a313fe9372d
+
+	/// Share of fires with a human cause.
+	measure '% Human-caused' = DIVIDE ( [Human-caused Fires], [Total Fires] )
+		formatString: 0.0%
+		displayFolder: Causes
+		lineageTag: 384fbeef-26d5-5b2a-bf36-7e4e713e27b3
+
+	/// Area burned by human-caused fires.
+	measure 'Hectares From Human-caused Fires' = CALCULATE ( [Hectares Burned], Cause[Cause Category] = "Human" )
+		formatString: #,0
+		displayFolder: Causes
+		lineageTag: 2c890313-3932-5211-be1b-d8d3a9a87d99
+
+	/// Share of burned area from lightning fires.
+	measure '% Area From Lightning' = DIVIDE ( CALCULATE ( [Hectares Burned], Cause[Cause Category] = "Lightning" ), [Hectares Burned] )
+		formatString: 0.0%
+		displayFolder: Causes
+		lineageTag: 85ac196d-6b4b-5393-a7b3-928459a56c99
+
+	/// Typical time from dispatch until the first crew is on scene.
+	measure 'Median Minutes Dispatch to Arrival' = MEDIAN ( Fires[Hours Dispatch to Arrival] ) * 60
+		formatString: #,0
+		displayFolder: Response
+		lineageTag: 97d9c285-812b-5e81-9a94-177656cac8d6
+
+	/// Typical time from report to first crew on scene.
+	measure 'Median Hours Report to Arrival' = MEDIAN ( Fires[Hours Report to Arrival] )
+		formatString: #,0.0
+		displayFolder: Response
+		lineageTag: 3a00d56f-8e5b-5740-b4dc-c1520183e35f
+
+	/// Typical time from report until the fire is being held.
+	measure 'Median Hours Report to Held' = MEDIAN ( Fires[Hours Report to Held] )
+		formatString: #,0.0
+		displayFolder: Response
+		lineageTag: e61ef2ed-30dd-5775-9c13-306fd49a3c38
+
+	/// Typical time from report to under control.
+	measure 'Median Hours Report to Under Control' = MEDIAN ( Fires[Hours Report to Under Control] )
+		formatString: #,0.0
+		displayFolder: Response
+		lineageTag: d7d9e446-0f62-559b-8cb7-be181eeecc60
+
+	/// Typical time from report to extinguished, in days.
+	measure 'Median Days Report to Extinguished' = MEDIAN ( Fires[Hours Report to Extinguished] ) / 24
+		formatString: #,0.0
+		displayFolder: Response
+		lineageTag: e082335a-3555-5d41-880c-c8e4322b4a75
+
+	/// Typical fire size when firefighting begins; blank for groups under 30 fires, where a median is unreliable.
+	measure 'Median Size at Firefighting Start (ha)' = IF ( [Total Fires] >= 30, MEDIAN ( Fires[Size at Firefighting Start (ha)] ) )
+		formatString: #,0.00
+		displayFolder: Response
+		lineageTag: 138c2fad-3998-5bc4-982e-4ffb00dd1bc3
+
+	/// Of fires with an assessment and a held time, the share held by 10:00 the next morning.
+	measure '% Held by 10:00 Next Day' =
+			DIVIDE (
+			    CALCULATE ( COUNTROWS ( Fires ), Fires[Held by 10:00 Next Day] = TRUE () ),
+			    CALCULATE ( COUNTROWS ( Fires ), NOT ISBLANK ( Fires[Held by 10:00 Next Day] ) )
+			)
+		formatString: 0.0%
+		displayFolder: Response
+		lineageTag: 899c54b3-ffbf-5ece-8b36-91cbd6b1dd15
+
+	/// Of fires with a held size, the share held while 4 ha or smaller.
+	measure '% Held at 4 ha or Less' =
+			DIVIDE (
+			    CALCULATE ( COUNTROWS ( Fires ), Fires[Held at 4 ha or Less] = TRUE () ),
+			    CALCULATE ( COUNTROWS ( Fires ), NOT ISBLANK ( Fires[Held at 4 ha or Less] ) )
+			)
+		formatString: 0.0%
+		displayFolder: Response
+		lineageTag: 6e3797ba-927c-5fa4-b067-a665a6318b23
+
+	/// Median hours from report to the stage on the axis (use with the Stage table).
+	measure 'Median Hours From Report to Stage' =
+			SWITCH (
+			    SELECTEDVALUE ( Stage[Stage Order] ),
+			    1, MEDIAN ( Fires[Hours Report to Dispatch] ),
+			    2, MEDIAN ( Fires[Hours Report to Arrival] ),
+			    3, MEDIAN ( Fires[Hours Report to Held] ),
+			    4, MEDIAN ( Fires[Hours Report to Under Control] ),
+			    5, MEDIAN ( Fires[Hours Report to Extinguished] )
+			)
+		formatString: #,0.0
+		displayFolder: Response
+		lineageTag: 9b2995c1-2801-590b-9da4-3f4aac5d016d
+
+	/// The same median as readable text: minutes, hours or days.
+	measure 'Median Time From Report to Stage' =
+			VAR h = [Median Hours From Report to Stage]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( h ), BLANK (),
+			        h < 1, FORMAT ( h * 60, "0" ) & " min",
+			        h < 48, FORMAT ( h, "0.0" ) & " h",
+			        FORMAT ( h / 24, "0.0" ) & " days"
+			    )
+		displayFolder: Response
+		lineageTag: 8063acc6-127f-5201-a781-5b73ec0f9826
+
+	/// Fires in the same period one year earlier.
+	measure 'Fires Prior Year' = CALCULATE ( [Total Fires], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+		formatString: #,0
+		displayFolder: Time intelligence
+		lineageTag: 52a17ffb-dc64-506e-965d-664ae2d08fe8
+
+	/// Change in fire count against the prior year; blank unless one year is selected.
+	measure 'Fires YoY %' = IF ( HASONEVALUE ( 'Date'[Year] ), DIVIDE ( [Total Fires] - [Fires Prior Year], [Fires Prior Year] ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Time intelligence
+		lineageTag: 025f1685-1489-564f-a1c7-d23d6a251c63
+
+	/// Area burned in the same period one year earlier.
+	measure 'Hectares Prior Year' = CALCULATE ( [Hectares Burned], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+		formatString: #,0
+		displayFolder: Time intelligence
+		lineageTag: 963e8826-c708-55a5-85ac-6fcd33ee471c
+
+	/// Change in burned area against the prior year; blank unless one year is selected.
+	measure 'Hectares YoY %' = IF ( HASONEVALUE ( 'Date'[Year] ), DIVIDE ( [Hectares Burned] - [Hectares Prior Year], [Hectares Prior Year] ) )
+		formatString: +0%;-0%;0%
+		displayFolder: Time intelligence
+		lineageTag: 9d33c25a-947e-520e-8821-e9bb790df073
+
+	/// Fires from January 1 to the latest date in context.
+	measure 'Fires Year to Date' = TOTALYTD ( [Total Fires], 'Date'[Date] )
+		formatString: #,0
+		displayFolder: Time intelligence
+		lineageTag: e47be204-87c4-59eb-aab0-a27b1917b2ba
+
+	/// Average fires per year over the five years ending in the current year (fewer at the start of the data).
+	measure 'Fires 5-Year Rolling Avg' =
+			VAR LastDay = MAX ( 'Date'[Date] )
+			VAR Period = DATESINPERIOD ( 'Date'[Date], LastDay, -5, YEAR )
+			RETURN
+			    DIVIDE ( CALCULATE ( [Total Fires], Period ), CALCULATE ( DISTINCTCOUNT ( 'Date'[Year] ), Period ) )
+		formatString: #,0
+		displayFolder: Time intelligence
+		lineageTag: af014d38-1677-5ced-9f93-43df424ae88e
+
+	/// Average hectares per year over the five years ending in the current year.
+	measure 'Hectares 5-Year Rolling Avg' =
+			VAR LastDay = MAX ( 'Date'[Date] )
+			VAR Period = DATESINPERIOD ( 'Date'[Date], LastDay, -5, YEAR )
+			RETURN
+			    DIVIDE ( CALCULATE ( [Hectares Burned], Period ), CALCULATE ( DISTINCTCOUNT ( 'Date'[Year] ), Period ) )
+		formatString: #,0
+		displayFolder: Time intelligence
+		lineageTag: 7453cc9e-3ab3-575b-89e5-9d994e1f36ea
+
+	/// Fires from January 1 through the week on the axis, averaged per year when several years are selected.
+	measure 'Fires to Date (Selected Years)' =
+			VAR CurrentWeek = MAX ( 'Date'[Week of Year] )
+			VAR Years = CALCULATE ( DISTINCTCOUNT ( 'Date'[Year] ), REMOVEFILTERS ( 'Date'[Week of Year] ) )
+			RETURN
+			    DIVIDE (
+			        CALCULATE ( [Total Fires], 'Date'[Week of Year] <= CurrentWeek, REMOVEFILTERS ( 'Date'[Week of Year] ) ),
+			        Years
+			    )
+		formatString: #,0
+		displayFolder: Time intelligence
+		lineageTag: 01ec9072-0e70-5713-a686-16f491a453a3
+
+	/// The 2006-2025 average of fires to date by the week on the axis; ignores the year slicer.
+	measure 'Fires to Date (2006-2025 Average)' =
+			VAR CurrentWeek = MAX ( 'Date'[Week of Year] )
+			VAR AllYears = CALCULATE ( DISTINCTCOUNT ( 'Date'[Year] ), REMOVEFILTERS ( 'Date' ) )
+			RETURN
+			    DIVIDE (
+			        CALCULATE ( [Total Fires], REMOVEFILTERS ( 'Date' ), 'Date'[Week of Year] <= CurrentWeek ),
+			        AllYears
+			    )
+		formatString: #,0
+		displayFolder: Time intelligence
+		lineageTag: b71903dc-09af-54f5-b566-a1867f328ffa
+
+	/// Problems found in the source rows.
+	measure 'Data Quality Issues' = COUNTROWS ( 'Data Quality' )
+		formatString: #,0
+		displayFolder: Data quality
+		lineageTag: ff2982dd-73ac-59ce-9f91-84ff3ddf9bda
+
+	/// Fires with at least one problem.
+	measure 'Fires With Issues' = DISTINCTCOUNT ( 'Data Quality'[Fire ID] )
+		formatString: #,0
+		displayFolder: Data quality
+		lineageTag: 4a74bac3-ee0a-573c-bae2-fcf9dc48eb3c
+
+	/// Share of fires with no data problems.
+	measure '% Fires Without Issues' = 1 - DIVIDE ( [Fires With Issues], [Total Fires] )
+		formatString: 0.0%
+		displayFolder: Data quality
+		lineageTag: b2dea026-b86d-5ece-86d7-1d06362177b5
+
+	/// The year or year range in context, for titles.
+	measure 'Selected Years' =
+			VAR FirstYear = MIN ( 'Date'[Year] )
+			VAR LastYear = MAX ( 'Date'[Year] )
+			RETURN
+			    IF ( FirstYear = LastYear, FORMAT ( FirstYear, "0" ), FORMAT ( FirstYear, "0" ) & " to " & FORMAT ( LastYear, "0" ) )
+		displayFolder: Report helpers
+		lineageTag: a2e1ab84-98ae-598c-86a5-cbc9715a4539
+
+	/// Dynamic title for the season tracker.
+	measure 'Season Chart Title' = "Fires to date in " & [Selected Years] & " (per year) against the 2006 to 2025 average"
+		displayFolder: Report helpers
+		lineageTag: 603d829c-f5de-5084-bbb3-2a0de3af5d8e
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: 0ec18b3b-ec5c-54f0-8e38-2ef22997c625
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Metrics = m
+		mode: import
+		source = #table(type table [Placeholder = text], {})
+
+	annotation PBI_ResultType = Table
+

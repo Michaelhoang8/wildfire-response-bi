@@ -1,0 +1,34 @@
+expression 'Wildfire CSV URL' = "https://open.alberta.ca/dataset/a221e7a0-4f46-4be7-9c5a-e29de9a3447e/resource/80480824-0c50-456c-9723-f9d4fc136141/download/fp-historical-wildfire-data-2006-2025.csv" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 0d5c6246-9802-5c41-b76d-048bb99e8fa4
+
+	annotation PBI_ResultType = Text
+
+expression WildfireRaw =
+		let
+		    Source = Csv.Document(Web.Contents(#"Wildfire CSV URL"), [Delimiter = ",", Encoding = 1252, QuoteStyle = QuoteStyle.Csv]),
+		    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+		    // A stable row id: the source has no single unique key (fire numbers restart every year)
+		    Indexed = Table.AddIndexColumn(Promoted, "RowId", 1, 1, Int64.Type)
+		in
+		    Indexed
+	lineageTag: c966ebc5-bc61-50b5-af16-20a4d2c90644
+
+	annotation PBI_ResultType = Table
+
+expression WildfireClean =
+		let
+		    Source = WildfireRaw,
+		    TextCols = List.RemoveItems(Table.ColumnNames(Source), {"RowId"}),
+		    // Stray spaces (" Surface") and empty strings become trimmed text or null
+		    Trimmed = Table.TransformColumns(Source, List.Transform(TextCols, (c) => {c, each let t = Text.Trim(_) in if t = "" then null else t})),
+		    DateCols = {"FIRE_START_DATE", "DISCOVERED_DATE", "REPORTED_DATE", "DISPATCH_DATE", "START_FOR_FIRE_DATE", "ASSESSMENT_DATETIME", "IA_ARRIVAL_AT_FIRE_DATE", "FIRE_FIGHTING_START_DATE", "FIRST_BH_DATE", "FIRST_UC_DATE", "FIRST_TO_DATE", "FIRST_EX_DATE", "FIRST_BUCKET_DROP_DATE"},
+		    NumCols = {"CURRENT_SIZE", "ASSESSMENT_HECTARES", "DISCOVERED_SIZE", "FIRE_FIGHTING_START_SIZE", "FIRST_BH_SIZE", "FIRST_UC_SIZE", "FIRST_TO_SIZE", "FIRST_EX_SIZE_PERIMETER", "LATITUDE", "LONGITUDE", "FIRE_SPREAD_RATE", "TEMPERATURE", "RELATIVE_HUMIDITY", "WIND_SPEED"},
+		    Typed = Table.TransformColumnTypes(Trimmed, List.Transform(DateCols, each {_, type datetime}) & List.Transform(NumCols, each {_, type number}) & {{"YEAR", Int64.Type}}, "en-CA"),
+		    // A handful of unparseable cells become null rather than failing the refresh
+		    NoErrors = Table.ReplaceErrorValues(Typed, List.Transform(DateCols & NumCols & {"YEAR"}, each {_, null}))
+		in
+		    NoErrors
+	lineageTag: 1f059c50-a37f-564c-a6ec-6ac23494c005
+
+	annotation PBI_ResultType = Table
+

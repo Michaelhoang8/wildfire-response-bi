@@ -1,0 +1,203 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "quality_issues",
+  "position": {
+    "x": 592,
+    "y": 196,
+    "z": 8000,
+    "height": 352,
+    "width": 668,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fires"
+                    }
+                  },
+                  "Property": "Fire Label"
+                }
+              },
+              "queryRef": "Fires.Fire Label",
+              "nativeQueryRef": "Fire Label"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Quality"
+                    }
+                  },
+                  "Property": "Rule"
+                }
+              },
+              "queryRef": "Data Quality.Rule",
+              "nativeQueryRef": "Rule"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Quality"
+                    }
+                  },
+                  "Property": "Field"
+                }
+              },
+              "queryRef": "Data Quality.Field",
+              "nativeQueryRef": "Field"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Quality"
+                    }
+                  },
+                  "Property": "Original Value"
+                }
+              },
+              "queryRef": "Data Quality.Original Value",
+              "nativeQueryRef": "Original Value"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Data Quality"
+                    }
+                  },
+                  "Property": "Action"
+                }
+              },
+              "queryRef": "Data Quality.Action",
+              "nativeQueryRef": "Action"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Every issue, with the original value (right-click a fire to see its details)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "e96a8cd3ff20e966c0ca",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Fires"
+              }
+            },
+            "Property": "Fire Label"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "4d73a5888bfff3483fcb",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Data Quality"
+              }
+            },
+            "Property": "Rule"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "37fff72b147f8c62d151",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Data Quality"
+              }
+            },
+            "Property": "Field"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "791ac1f8ac397d0e6028",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Data Quality"
+              }
+            },
+            "Property": "Original Value"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "5bd54b963f68e30fd038",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Data Quality"
+              }
+            },
+            "Property": "Action"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

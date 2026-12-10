@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "WildfireResponse"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "1948a7ff-7222-5e9e-b7d1-22ecd82bcbc2"
+  }
+}

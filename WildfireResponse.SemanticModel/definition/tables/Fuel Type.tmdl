@@ -1,0 +1,54 @@
+/// Canadian Fire Behaviour Prediction System fuel types.
+table 'Fuel Type'
+	lineageTag: dc42ea53-4334-5df1-be06-778766dff0d0
+
+	column 'Fuel Code'
+		dataType: string
+		lineageTag: 0ebe90c3-e5cc-5bc2-a59a-a0c2aaa08df1
+		summarizeBy: none
+		sourceColumn: Fuel Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fuel Type'
+		dataType: string
+		lineageTag: d151c375-35b0-5973-ab40-750a105b42ac
+		summarizeBy: none
+		sourceColumn: Fuel Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fuel Group'
+		dataType: string
+		lineageTag: fc9e039b-ce27-5952-8932-aa3a168ff007
+		summarizeBy: none
+		sourceColumn: Fuel Group
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Fuel Type' = m
+		mode: import
+		source =
+				#table(
+				    type table [#"Fuel Code" = text, #"Fuel Type" = text, #"Fuel Group" = text],
+				    {
+				        {"C1", "Spruce-lichen woodland", "Conifer"},
+				        {"C2", "Boreal spruce", "Conifer"},
+				        {"C3", "Mature jack or lodgepole pine", "Conifer"},
+				        {"C4", "Immature jack or lodgepole pine", "Conifer"},
+				        {"C6", "Conifer plantation", "Conifer"},
+				        {"C7", "Ponderosa pine and Douglas-fir", "Conifer"},
+				        {"D1", "Leafless aspen", "Deciduous"},
+				        {"M1", "Boreal mixedwood, leafless", "Mixedwood"},
+				        {"M2", "Boreal mixedwood, green", "Mixedwood"},
+				        {"M3", "Dead balsam fir mixedwood, leafless", "Mixedwood"},
+				        {"M4", "Dead balsam fir mixedwood, green", "Mixedwood"},
+				        {"O1a", "Matted grass", "Grass"},
+				        {"O1b", "Standing grass", "Grass"},
+				        {"S1", "Jack or lodgepole pine slash", "Slash"},
+				        {"S2", "White spruce and balsam slash", "Slash"},
+				        {"N/A", "Not recorded", "Not recorded"}
+				    })
+
+	annotation PBI_ResultType = Table
+

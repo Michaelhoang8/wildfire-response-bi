@@ -1,0 +1,38 @@
+/// Who may see which forest area. Drives the Forest Area Manager security role.
+table 'Area Access'
+	isHidden
+	lineageTag: 95e2e19a-202e-5f2f-b1fa-1a64f4570d38
+
+	column 'User Email'
+		dataType: string
+		lineageTag: 2511e802-2f5b-56ae-8647-f7b0b30c3835
+		summarizeBy: none
+		sourceColumn: User Email
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Area Code'
+		dataType: string
+		lineageTag: 821c3529-f882-5f68-b315-1b607ff264a2
+		summarizeBy: none
+		sourceColumn: Area Code
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Area Access' = m
+		mode: import
+		source =
+				#table(
+				    type table [#"User Email" = text, #"Area Code" = text],
+				    {
+				        {"calgary.manager@contoso.com", "C"},
+				        {"north.manager@contoso.com", "H"},
+				        {"north.manager@contoso.com", "P"},
+				        {"north.manager@contoso.com", "M"},
+				        {"central.manager@contoso.com", "E"},
+				        {"central.manager@contoso.com", "W"},
+				        {"central.manager@contoso.com", "R"}
+				    })
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,8 @@
+/// Forest area managers see only the areas listed for their sign-in in the Area Access table.
+role 'Forest Area Manager'
+	modelPermission: read
+
+	tablePermission 'Forest Area' = 'Forest Area'[Area Code] IN CALCULATETABLE ( VALUES ( 'Area Access'[Area Code] ), 'Area Access'[User Email] = USERPRINCIPALNAME () )
+
+	annotation PBI_Id = b3a5042a59a45f50b05328b875f35a82
+
