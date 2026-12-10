@@ -154,7 +154,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Median hours from report to each stage (log scale)'"
+                  "Value": "'Median hours from report to each stage'"
                 }
               }
             }

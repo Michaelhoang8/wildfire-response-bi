@@ -1,5 +1,7 @@
 # Wildfire Response Analytics (Power BI)
 
+![The Overview page: fire counts, hectares burned, seasonality by cause and a map of where fires start](docs/media/overview.png)
+
 **A Power BI report on every wildfire reported in Alberta's Forest Protection Area from 2006 to 2025: how many there were, what started them, where, and how quickly crews reached and contained them.** It's built on the Government of Alberta's open historical wildfire data (27,828 fires, 50 fields each) and refreshes straight from the source.
 
 ## What the data shows
@@ -16,12 +18,19 @@
 |---|---|
 | **Overview** | Fires and hectares per year, seasonality by cause, and a map of where fires start (each bubble is a ~30 km grid cell, drawn with a scatter chart so it needs no map service) |
 | **Causes** | Fires by general cause, each year's share of area burned by cause, and a matrix that expands each cause group into recorded true causes |
-| **Response** | Median time from report to each stage (log scale), held-by-10:00 and held-at-4-ha trends, fire size by detection method, and a response table by forest area |
+| **Response** | Median time from report to each stage, held-by-10:00 and held-at-4-ha trends, fire size by detection method, and a response table by forest area |
 | **Season tracker** | Fires to date in a chosen year against the 2006 to 2025 average, week by week, with year-over-year change and a 5-year rolling average |
 | **Data quality** | Every problem found in the source data, the rule that caught it, the original value and what the model did about it |
 | **Fire details** | A drill-through page: right-click any fire to see its timeline, hours between stages, conditions and its own data issues |
 
 Every page has year and forest-area slicers.
+
+| | |
+|---|---|
+| ![Causes page](docs/media/causes.png) | ![Response page](docs/media/response.png) |
+| **Causes:** lightning versus people, by count and by area | **Response:** time to each stage, containment trends, results by forest area |
+| ![Season tracker page](docs/media/season.png) | ![Data quality page](docs/media/quality.png) |
+| **Season tracker:** 2025 week by week against the 20-year average | **Data quality:** every issue found, with the original value |
 
 ## How it's built
 
